@@ -1,0 +1,197 @@
+---
+import '../styles/global.css'
+import { projects } from '../data/projects'
+
+const GITHUB = 'https://github.com/rblvince'
+const LINKEDIN = 'https://www.linkedin.com/in/vincent-robles-62b2b1330/'
+const SITE = 'https://rblvince.github.io/'
+const DESCRIPTION =
+  'Vincent Robles, junior full-stack web developer in Turin. Six public projects with their tests: Next.js, React, TypeScript, Express, PostgreSQL, Supabase, Convex.'
+
+const stack = [
+  'JavaScript', 'TypeScript', 'React', 'Next.js', 'Astro', 'Node.js', 'Express',
+  'PostgreSQL', 'Supabase', 'Prisma', 'Convex', 'Tailwind CSS', 'Vitest', 'Playwright', 'n8n', 'Git',
+]
+
+const method = [
+  {
+    title: 'I decide what to make',
+    body: 'Every project starts from a written plan: what it does, who may do what, what could go wrong. Only then does code get written.',
+  },
+  {
+    title: 'Tests come first',
+    body: 'Each project ships with its own tests. The numbers on this page come from running them, not from memory.',
+  },
+  {
+    title: 'I review every take',
+    body: 'I build with an AI agent (Claude Code) the way a director works with a crew: it writes, I read the diff and correct it. Mistakes go into a project diary so they do not happen twice.',
+  },
+]
+
+const reel = (i: number) => String(i + 1).padStart(2, '0')
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vincent Robles · Junior full-stack web developer</title>
+    <meta name="description" content={DESCRIPTION} />
+    <link rel="canonical" href={SITE} />
+    <link rel="icon" type="image/png" href="/brand/logo.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vincent Robles · Junior full-stack web developer" />
+    <meta property="og:description" content={DESCRIPTION} />
+    <meta property="og:url" content={SITE} />
+    <meta property="og:image" content={`${SITE}brand/banner_rblvince.png`} />
+    <meta name="theme-color" content="#161a2e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Silkscreen&display=swap"
+    />
+  </head>
+  <body class="font-sans antialiased">
+    <a href="#work" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-paper focus:text-ink focus:px-3 focus:py-2">Skip to the work</a>
+
+    <header class="sticky top-0 z-40 border-b border-slate-light/60 bg-ink/90 backdrop-blur">
+      <nav aria-label="Main" class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+        <a href="#top" class="flex items-center gap-3 text-paper no-underline">
+          <img src="/brand/logo.png" alt="" width="28" height="28" class="pixelated" />
+          <span class="font-pixel text-sm tracking-wide">rblvince</span>
+        </a>
+        <ul class="flex gap-5 text-sm font-medium text-mist">
+          <li><a class="hover:text-paper" href="#work">Work</a></li>
+          <li><a class="hover:text-paper" href="#method">How I work</a></li>
+          <li><a class="hover:text-paper" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section aria-labelledby="hero-heading" class="mx-auto max-w-6xl px-5 pt-16 pb-12 md:pt-24">
+        <p class="font-pixel flex items-center gap-2 text-xs tracking-widest text-cobalt-light">
+          <span class="inline-block size-2.5 rounded-full bg-rec" aria-hidden="true"></span>
+          REC · TURIN, ITALY · REMOTE OK
+        </p>
+        <h1 id="hero-heading" class="font-display mt-5 text-5xl leading-[0.95] font-extrabold tracking-tight sm:text-7xl md:text-8xl">
+          Vincent Robles
+        </h1>
+        <p class="font-display mt-5 max-w-3xl text-2xl leading-snug font-semibold text-paper sm:text-3xl">
+          Junior full-stack web developer. I direct AI like a film crew, and I check every take.
+        </p>
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-mist">
+          Background in film production. I am finishing the Boolean master in AI Web Development
+          (December 2026) and looking for my first developer role in 2027. Italian native, English C1.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#work" class="rounded-md bg-cobalt px-5 py-3 font-semibold text-paper transition-colors hover:bg-cobalt-light hover:text-ink">See the work</a>
+          <a href={GITHUB} class="rounded-md border border-slate-light px-5 py-3 font-semibold text-paper transition-colors hover:border-cobalt-light">GitHub</a>
+          <a href={LINKEDIN} class="rounded-md border border-slate-light px-5 py-3 font-semibold text-paper transition-colors hover:border-cobalt-light">LinkedIn</a>
+        </div>
+      </section>
+
+      <div class="mx-auto max-w-6xl px-5">
+        <img
+          src="/brand/banner_rblvince.png"
+          alt="Pixel-art title card: a clapperboard with a V and the words Vincent, full-stack web developer, director at heart."
+          width="960"
+          height="192"
+          fetchpriority="high"
+          class="pixelated w-full rounded-lg border border-slate-light/60"
+        />
+      </div>
+
+      <section id="work" aria-labelledby="work-heading" class="mx-auto max-w-6xl px-5 py-20">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-light pb-5">
+          <h2 id="work-heading" class="font-display text-4xl font-bold sm:text-5xl">Filmography</h2>
+          <p class="max-w-md text-mist">Six public projects. Each repository opens like a film sheet: logline, cast, how to run it, and its tests.</p>
+        </div>
+
+        <ol class="mt-4">
+          {projects.map((p, i) => (
+            <li class="grid gap-8 border-b border-slate-light/60 py-12 md:grid-cols-12 md:gap-10" id={p.slug}>
+              <div class={`md:col-span-5 ${i % 2 === 1 ? 'md:order-2' : ''}`}>
+                <img
+                  src={p.banner}
+                  alt={`Pixel-art banner for ${p.title}`}
+                  width="960"
+                  height="192"
+                  loading="lazy"
+                  class="pixelated w-full rounded-md border border-slate-light/60 shadow-[6px_6px_0_0_var(--color-cobalt)]"
+                />
+                <p class="font-pixel mt-5 inline-flex items-center gap-2 rounded bg-slate px-3 py-1.5 text-xs text-take">
+                  <span aria-hidden="true">✓</span> {p.tests}
+                </p>
+              </div>
+              <div class="md:col-span-7">
+                <p class="font-pixel text-xs tracking-widest text-cobalt-light">REEL {reel(i)}</p>
+                <h3 class="font-display mt-2 text-3xl font-bold sm:text-4xl">{p.title}</h3>
+                <p class="mt-4 text-lg leading-relaxed text-paper/90">{p.logline}</p>
+                <h4 class="mt-6 text-sm font-semibold tracking-wide text-mist uppercase">What it shows</h4>
+                <ul class="mt-3 space-y-2">
+                  {p.proves.map((line) => (
+                    <li class="flex gap-3 leading-relaxed text-paper/90">
+                      <span class="mt-2.5 inline-block size-1.5 shrink-0 bg-cobalt-light" aria-hidden="true"></span>
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+                <p class="mt-6 text-sm text-mist"><span class="font-semibold text-paper">Cast:</span> {p.cast.join(' · ')}</p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                  {p.links.map((l) => (
+                    <a href={l.href} class="group inline-flex items-center gap-2 rounded-md border border-slate-light px-4 py-2.5 font-semibold transition-colors hover:border-cobalt-light hover:bg-slate">
+                      {l.label}
+                      <span class="sr-only">of {p.title} on GitHub</span>
+                      <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="method" aria-labelledby="method-heading" class="bg-slate/60 py-20">
+        <div class="mx-auto max-w-6xl px-5">
+          <h2 id="method-heading" class="font-display text-4xl font-bold sm:text-5xl">How I work</h2>
+          <ol class="mt-10 grid gap-10 md:grid-cols-3">
+            {method.map((m, i) => (
+              <li>
+                <span class="font-pixel text-3xl text-cobalt-light">{reel(i)}</span>
+                <h3 class="font-display mt-3 text-2xl font-semibold">{m.title}</h3>
+                <p class="mt-3 leading-relaxed text-mist">{m.body}</p>
+              </li>
+            ))}
+          </ol>
+          <h3 class="font-display mt-16 text-xl font-semibold">Stack</h3>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {stack.map((s) => (
+              <li class="rounded border border-slate-light px-3 py-1.5 text-sm text-paper/90">{s}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-heading" class="mx-auto max-w-6xl px-5 py-20">
+        <h2 id="contact-heading" class="font-display text-4xl font-bold sm:text-5xl">Let's talk</h2>
+        <p class="mt-4 max-w-2xl text-lg text-mist">
+          Open to junior full-stack and front-end roles, remote or in Turin, from January 2027.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={LINKEDIN} class="rounded-md bg-cobalt px-5 py-3 font-semibold text-paper transition-colors hover:bg-cobalt-light hover:text-ink">LinkedIn</a>
+          <a href={GITHUB} class="rounded-md border border-slate-light px-5 py-3 font-semibold transition-colors hover:border-cobalt-light">GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-light/60">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-mist">
+        <p>Built with Astro and Tailwind CSS. The pixel art is drawn in code.</p>
+        <img src="/brand/logo.png" alt="rblvince clapperboard mark" width="32" height="32" class="pixelated" />
+      </div>
+    </footer>
+  </body>
+</html>
