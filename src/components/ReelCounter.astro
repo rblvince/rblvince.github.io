@@ -1,0 +1,21 @@
+---
+// Projection-booth readout. Decorative: the same facts are in the page itself.
+interface Props {
+  total: number
+}
+const { total } = Astro.props
+const pad = (n: number) => String(n).padStart(2, '0')
+---
+
+<div class="reel-progress" aria-hidden="true"><span></span></div>
+
+<aside class="reel-counter" aria-hidden="true">
+  <span class="reel-sprockets"></span>
+  <div class="reel-readout font-pixel">
+    <span class="text-mist">Reel</span>
+    <span class="text-paper"><span data-reel-current>00</span>/{pad(total)}</span>
+    <span class="reel-title text-ember-light" data-reel-title>Titles</span>
+    <span class="reel-track"><span></span></span>
+    <span class="text-mist tabular-nums" data-timecode>00:00:00</span>
+  </div>
+</aside>

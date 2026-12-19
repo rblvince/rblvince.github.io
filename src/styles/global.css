@@ -39,3 +39,348 @@ body {
   outline: 3px solid var(--color-ember-light);
   outline-offset: 3px;
 }
+
+/* ---------- Browser surfaces ---------- */
+
+::selection {
+  background: var(--color-ember);
+  color: var(--color-ink);
+}
+
+html {
+  color-scheme: dark;
+  scrollbar-color: var(--color-slate-light) var(--color-ink);
+  accent-color: var(--color-ember);
+  caret-color: var(--color-ember-light);
+}
+
+a {
+  text-underline-offset: 0.22em;
+}
+
+/* ---------- Controls ---------- */
+
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 0.375rem;
+  padding: 0.8rem 1.25rem;
+  font-weight: 600;
+  transition:
+    background-color 180ms ease-out,
+    border-color 180ms ease-out,
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary {
+  background: var(--color-ember);
+  color: var(--color-ink);
+  box-shadow: 0 10px 30px -14px rgb(240 124 50 / 0.7);
+}
+
+.btn-primary:hover {
+  background: var(--color-ember-light);
+  box-shadow: 0 16px 38px -14px rgb(255 178 122 / 0.75);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  border: 1px solid var(--color-slate-light);
+  color: var(--color-paper);
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-ember-light);
+  background: var(--color-slate);
+}
+
+.btn-small {
+  padding: 0.6rem 1rem;
+}
+
+.btn-primary:active,
+.btn-ghost:active {
+  transform: translateY(1px);
+}
+
+.btn-arrow {
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-ghost:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+.nav-link {
+  position: relative;
+  padding-block: 0.25rem;
+  transition: color 180ms ease-out;
+}
+
+.nav-link:hover,
+.nav-link[aria-current='true'] {
+  color: var(--color-paper);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -0.2rem;
+  height: 2px;
+  background: var(--color-ember);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link[aria-current='true']::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Hero: the camera viewfinder under the projector ---------- */
+
+.projector-beam {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 120%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 50% 0%, rgb(255 178 122 / 0.16), transparent 70%),
+    conic-gradient(from 180deg at 50% -8%, transparent 160deg, rgb(240 124 50 / 0.09) 172deg, rgb(255 178 122 / 0.12) 180deg, rgb(240 124 50 / 0.09) 188deg, transparent 200deg);
+  filter: blur(8px);
+}
+
+.projector-beam--low {
+  inset: auto -10% -30%;
+  transform: scaleY(-1);
+}
+
+.viewfinder {
+  --vf: 22px;
+}
+
+.vf-corner {
+  position: absolute;
+  width: var(--vf);
+  height: var(--vf);
+  border-color: var(--color-ember-light);
+  border-style: solid;
+  border-width: 0;
+}
+
+.vf-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.vf-tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.vf-bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.vf-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+.rec-dot {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 9999px;
+  background: var(--color-rec);
+  box-shadow: 0 0 0 4px rgb(226 88 94 / 0.18);
+}
+
+/* Screens: projected images with warm light spilling below, not a sticker shadow. */
+.screen img,
+.scene-screen {
+  border-radius: 0.5rem;
+  border: 1px solid rgb(84 67 58 / 0.6);
+  box-shadow:
+    0 24px 60px -28px rgb(240 124 50 / 0.55),
+    0 2px 6px rgb(0 0 0 / 0.4);
+}
+
+/* ---------- Scenes: the house lights go down on the one being projected ---------- */
+
+.scene-screen {
+  transition:
+    filter 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-lit='false'] .scene-screen {
+  filter: brightness(0.62) saturate(0.7);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.4);
+}
+
+[data-lit='true'] .scene-screen {
+  box-shadow:
+    0 30px 80px -26px rgb(240 124 50 / 0.7),
+    0 2px 6px rgb(0 0 0 / 0.4);
+  transform: translateY(-2px);
+}
+
+/* ---------- Reel counter (wide screens) and progress bar (the rest) ---------- */
+
+.reel-counter {
+  display: none;
+}
+
+.reel-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: 2px;
+  pointer-events: none;
+}
+
+.reel-progress span {
+  display: block;
+  height: 100%;
+  background: var(--color-ember);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+
+@media (min-width: 1360px) {
+  .reel-progress {
+    display: none;
+  }
+
+  .reel-counter {
+    position: fixed;
+    top: 50%;
+    left: 1.25rem;
+    z-index: 30;
+    display: flex;
+    gap: 0.75rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .reel-sprockets {
+    width: 14px;
+    height: 13rem;
+    border-inline: 1px solid var(--color-slate-light);
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 6px,
+      var(--color-slate-light) 6px 12px,
+      transparent 12px 18px
+    );
+    background-size: 6px 18px;
+    background-repeat: repeat-y;
+    background-position: center calc(var(--progress, 0) * -360px);
+  }
+
+  .reel-readout {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 6.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+
+  .reel-title {
+    min-height: 2.4em;
+    line-height: 1.2;
+  }
+
+  .reel-track {
+    display: block;
+    height: 2px;
+    background: var(--color-slate-light);
+  }
+
+  .reel-track span {
+    display: block;
+    height: 100%;
+    background: var(--color-ember);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+  }
+}
+
+/* ---------- Film grain over everything ---------- */
+
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- The one authored moment: the projector finds focus ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .focus-pull {
+    animation: focus-pull 1400ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+  }
+
+  .vf-corner {
+    animation: vf-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .projector-beam {
+    animation: flicker 7s steps(1) infinite;
+  }
+
+  .film-grain {
+    animation: grain 0.9s steps(6) infinite;
+  }
+
+  .rec-dot {
+    animation: rec 1.6s steps(1) infinite;
+  }
+}
+
+@keyframes focus-pull {
+  from {
+    filter: blur(10px);
+    opacity: 0.35;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes vf-in {
+  from {
+    opacity: 0;
+    translate: var(--vf-x, 0) var(--vf-y, 0);
+  }
+}
+
+.vf-tl { --vf-x: -10px; --vf-y: -10px; }
+.vf-tr { --vf-x: 10px; --vf-y: -10px; }
+.vf-bl { --vf-x: -10px; --vf-y: 10px; }
+.vf-br { --vf-x: 10px; --vf-y: 10px; }
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  41% { opacity: 0.86; }
+  43% { opacity: 1; }
+  78% { opacity: 0.93; }
+  80% { opacity: 1; }
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  17% { transform: translate(-3%, 2%); }
+  33% { transform: translate(2%, -4%); }
+  50% { transform: translate(-4%, -1%); }
+  67% { transform: translate(3%, 3%); }
+  83% { transform: translate(-1%, 4%); }
+}
+
+@keyframes rec {
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

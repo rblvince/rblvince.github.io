@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css'
 import { projects } from '../data/projects'
+import Icon from '../components/Icon.astro'
+import ReelCounter from '../components/ReelCounter.astro'
 
 const GITHUB = 'https://github.com/rblvince'
 const LINKEDIN = 'https://www.linkedin.com/in/vincent-robles-62b2b1330/'
@@ -62,48 +64,61 @@ const reel = (i: number) => String(i + 1).padStart(2, '0')
           <span class="font-pixel text-sm tracking-wide">rblvince</span>
         </a>
         <ul class="flex gap-5 text-sm font-medium text-mist">
-          <li><a class="hover:text-paper" href="#work">Work</a></li>
-          <li><a class="hover:text-paper" href="#method">How I work</a></li>
-          <li><a class="hover:text-paper" href="#contact">Contact</a></li>
+          <li><a class="nav-link" href="#work">Work</a></li>
+          <li><a class="nav-link" href="#method">How I work</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
       </nav>
     </header>
 
+    <ReelCounter total={projects.length} />
+
     <main id="top">
-      <section aria-labelledby="hero-heading" class="mx-auto max-w-6xl px-5 pt-16 pb-12 md:pt-24">
-        <p class="font-pixel flex items-center gap-2 text-xs tracking-widest text-ember-light">
-          <span class="inline-block size-2.5 rounded-full bg-rec" aria-hidden="true"></span>
-          REC · TURIN, ITALY · REMOTE OK
-        </p>
-        <h1 id="hero-heading" class="font-display mt-5 text-5xl leading-[0.95] font-extrabold tracking-tight sm:text-7xl md:text-8xl">
-          Vincent Robles
-        </h1>
-        <p class="font-display mt-5 max-w-3xl text-2xl leading-snug font-semibold text-paper sm:text-3xl">
-          Junior full-stack web developer. I direct AI like a film crew, and I check every take.
-        </p>
-        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-mist">
-          Background in film production. I am finishing the Boolean master in AI Web Development
-          (December 2026) and looking for my first developer role in 2027. Italian native, English C1.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#work" class="rounded-md bg-ember px-5 py-3 font-semibold text-ink transition-colors hover:bg-ember-light">See the work</a>
-          <a href={GITHUB} class="rounded-md border border-slate-light px-5 py-3 font-semibold text-paper transition-colors hover:border-ember-light">GitHub</a>
-          <a href={LINKEDIN} class="rounded-md border border-slate-light px-5 py-3 font-semibold text-paper transition-colors hover:border-ember-light">LinkedIn</a>
+      <section aria-labelledby="hero-heading" class="hero relative isolate overflow-hidden">
+        <div class="projector-beam" aria-hidden="true"></div>
+        <div class="relative mx-auto max-w-6xl px-5 pt-14 pb-16 md:pt-20">
+          <div class="viewfinder relative px-5 py-10 sm:px-10 sm:py-14">
+            <span class="vf-corner vf-tl" aria-hidden="true"></span>
+            <span class="vf-corner vf-tr" aria-hidden="true"></span>
+            <span class="vf-corner vf-bl" aria-hidden="true"></span>
+            <span class="vf-corner vf-br" aria-hidden="true"></span>
+            <p class="vf-hud font-pixel flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs tracking-widest">
+              <span class="flex items-center gap-2 text-paper"><span class="rec-dot" aria-hidden="true"></span>REC</span>
+              <span class="text-ember-light">Turin, Italy · Remote OK</span>
+            </p>
+            <div class="focus-pull">
+              <h1 id="hero-heading" class="font-display mt-8 text-5xl leading-[0.92] font-extrabold tracking-[-0.035em] sm:text-7xl md:text-8xl">
+                Vincent Robles
+              </h1>
+              <p class="font-display mt-6 max-w-3xl text-2xl leading-snug font-semibold text-balance text-paper sm:text-3xl">
+                Junior full-stack web developer. I direct AI like a film crew, and I check every take.
+              </p>
+              <p class="mt-5 max-w-2xl text-lg leading-relaxed text-mist">
+                Background in film production. I am finishing the Boolean master in AI Web Development
+                (December 2026) and looking for my first developer role in 2027. Italian native, English C1.
+              </p>
+            </div>
+            <div class="mt-9 flex flex-wrap gap-3">
+              <a href="#work" class="btn-primary">See the work <Icon name="arrow" class="btn-arrow rotate-90" /></a>
+              <a href={GITHUB} class="btn-ghost">GitHub</a>
+              <a href={LINKEDIN} class="btn-ghost">LinkedIn</a>
+            </div>
+          </div>
+
+          <figure class="screen mt-12">
+            <img
+              src="/brand/banner_rblvince.png"
+              alt="Pixel-art title card: a clapperboard with a V and the words Vincent, full-stack web developer, director at heart."
+              width="960"
+              height="192"
+              fetchpriority="high"
+              class="pixelated w-full"
+            />
+          </figure>
         </div>
       </section>
 
-      <div class="mx-auto max-w-6xl px-5">
-        <img
-          src="/brand/banner_rblvince.png"
-          alt="Pixel-art title card: a clapperboard with a V and the words Vincent, full-stack web developer, director at heart."
-          width="960"
-          height="192"
-          fetchpriority="high"
-          class="pixelated w-full rounded-lg border border-slate-light/60"
-        />
-      </div>
-
-      <section id="work" aria-labelledby="work-heading" class="mx-auto max-w-6xl px-5 py-20">
+      <section id="work" aria-labelledby="work-heading" class="mx-auto max-w-6xl px-5 pt-12 pb-24">
         <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-light pb-5">
           <h2 id="work-heading" class="font-display text-4xl font-bold sm:text-5xl">Filmography</h2>
           <p class="max-w-md text-mist">Six public projects. Each repository opens like a film sheet: logline, cast, how to run it, and its tests.</p>
@@ -111,7 +126,7 @@ const reel = (i: number) => String(i + 1).padStart(2, '0')
 
         <ol class="mt-4">
           {projects.map((p, i) => (
-            <li class="grid gap-8 border-b border-slate-light/60 py-12 md:grid-cols-12 md:gap-10" id={p.slug}>
+            <li class="scene grid gap-8 border-b border-slate-light/60 py-14 md:grid-cols-12 md:gap-10" id={p.slug} data-scene data-title={p.title}>
               <div class={`md:col-span-5 ${i % 2 === 1 ? 'md:order-2' : ''}`}>
                 <img
                   src={p.banner}
@@ -119,16 +134,16 @@ const reel = (i: number) => String(i + 1).padStart(2, '0')
                   width="960"
                   height="192"
                   loading="lazy"
-                  class="pixelated w-full rounded-md border border-slate-light/60 shadow-[6px_6px_0_0_var(--color-ember)]"
+                  class="scene-screen pixelated w-full"
                 />
-                <p class="font-pixel mt-5 inline-flex items-center gap-2 rounded bg-slate px-3 py-1.5 text-xs text-take">
-                  <span aria-hidden="true">✓</span> {p.tests}
+                <p class="font-pixel mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+                  <span class="text-mist">Reel {reel(i)}</span>
+                  <span class="inline-flex items-center gap-2 rounded bg-slate px-3 py-1.5 text-take"><Icon name="check" class="size-3.5" /> {p.tests}</span>
                 </p>
               </div>
               <div class="md:col-span-7">
-                <p class="font-pixel text-xs tracking-widest text-ember-light">REEL {reel(i)}</p>
-                <h3 class="font-display mt-2 text-3xl font-bold sm:text-4xl">{p.title}</h3>
-                <p class="mt-4 text-lg leading-relaxed text-paper/90">{p.logline}</p>
+                <h3 class="font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{p.title}</h3>
+                <p class="mt-4 max-w-[62ch] text-lg leading-relaxed text-paper/90">{p.logline}</p>
                 <h4 class="mt-6 text-sm font-semibold tracking-wide text-mist uppercase">What it shows</h4>
                 <ul class="mt-3 space-y-2">
                   {p.proves.map((line) => (
@@ -141,10 +156,10 @@ const reel = (i: number) => String(i + 1).padStart(2, '0')
                 <p class="mt-6 text-sm text-mist"><span class="font-semibold text-paper">Cast:</span> {p.cast.join(' · ')}</p>
                 <div class="mt-6 flex flex-wrap gap-3">
                   {p.links.map((l) => (
-                    <a href={l.href} class="group inline-flex items-center gap-2 rounded-md border border-slate-light px-4 py-2.5 font-semibold transition-colors hover:border-ember-light hover:bg-slate">
+                    <a href={l.href} class="btn-ghost btn-small">
                       {l.label}
                       <span class="sr-only">of {p.title} on GitHub</span>
-                      <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+                      <Icon name="arrow" class="btn-arrow" />
                     </a>
                   ))}
                 </div>
@@ -154,13 +169,13 @@ const reel = (i: number) => String(i + 1).padStart(2, '0')
         </ol>
       </section>
 
-      <section id="method" aria-labelledby="method-heading" class="bg-slate/60 py-20">
+      <section id="method" data-act data-title="How I work" aria-labelledby="method-heading" class="border-y border-slate-light/60 bg-slate/50 py-24">
         <div class="mx-auto max-w-6xl px-5">
           <h2 id="method-heading" class="font-display text-4xl font-bold sm:text-5xl">How I work</h2>
           <ol class="mt-10 grid gap-10 md:grid-cols-3">
             {method.map((m, i) => (
               <li>
-                <span class="font-pixel text-3xl text-ember-light">{reel(i)}</span>
+                <span class="font-pixel text-3xl text-ember-light" aria-hidden="true">{reel(i)}</span>
                 <h3 class="font-display mt-3 text-2xl font-semibold">{m.title}</h3>
                 <p class="mt-3 leading-relaxed text-mist">{m.body}</p>
               </li>
@@ -175,14 +190,18 @@ const reel = (i: number) => String(i + 1).padStart(2, '0')
         </div>
       </section>
 
-      <section id="contact" aria-labelledby="contact-heading" class="mx-auto max-w-6xl px-5 py-20">
-        <h2 id="contact-heading" class="font-display text-4xl font-bold sm:text-5xl">Let's talk</h2>
-        <p class="mt-4 max-w-2xl text-lg text-mist">
-          Open to junior full-stack and front-end roles, remote or in Turin, from January 2027.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href={LINKEDIN} class="rounded-md bg-ember px-5 py-3 font-semibold text-ink transition-colors hover:bg-ember-light">LinkedIn</a>
-          <a href={GITHUB} class="rounded-md border border-slate-light px-5 py-3 font-semibold transition-colors hover:border-ember-light">GitHub</a>
+      <section id="contact" data-act data-title="End credits" aria-labelledby="contact-heading" class="credits relative isolate overflow-hidden py-24 text-center sm:py-32">
+        <div class="projector-beam projector-beam--low" aria-hidden="true"></div>
+        <div class="relative mx-auto max-w-3xl px-5">
+          <h2 id="contact-heading" class="font-display text-5xl font-extrabold tracking-[-0.035em] sm:text-7xl">Let's talk</h2>
+          <p class="mx-auto mt-5 max-w-xl text-lg text-mist">
+            Open to junior full-stack and front-end roles, remote or in Turin, from January 2027.
+          </p>
+          <div class="mt-9 flex flex-wrap justify-center gap-3">
+            <a href={LINKEDIN} class="btn-primary">LinkedIn</a>
+            <a href={GITHUB} class="btn-ghost">GitHub</a>
+          </div>
+          <p class="font-pixel mt-16 text-xs tracking-widest text-mist">Fin · rblvince</p>
         </div>
       </section>
     </main>
@@ -193,5 +212,9 @@ const reel = (i: number) => String(i + 1).padStart(2, '0')
         <img src="/brand/logo.png" alt="rblvince clapperboard mark" width="32" height="32" class="pixelated" />
       </div>
     </footer>
+    <div class="film-grain" aria-hidden="true"></div>
+    <script>
+      import '../scripts/projection'
+    </script>
   </body>
 </html>

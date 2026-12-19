@@ -1,0 +1,23 @@
+---
+// Small authored icon set: one 1.75 stroke, square caps, drawn on a 16 grid.
+interface Props {
+  name: 'check' | 'arrow'
+  class?: string
+}
+const { name, class: className = '' } = Astro.props
+---
+
+<svg
+  viewBox="0 0 16 16"
+  width="16"
+  height="16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="square"
+  aria-hidden="true"
+  class={className}
+>
+  {name === 'check' && <path d="M3 8.5l3 3 7-7" />}
+  {name === 'arrow' && <path d="M2.5 8h10M9 4.5L12.5 8 9 11.5" />}
+</svg>

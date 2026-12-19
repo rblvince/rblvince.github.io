@@ -65,3 +65,36 @@ test('no personal contact details beyond GitHub and LinkedIn', async ({ page }) 
   expect(html).not.toMatch(/mailto:|tel:/i)
   expect(html).not.toMatch(/@gmail\.com/i)
 })
+
+test('the reel counter follows the scene in view', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  const third = projects[2]
+  await page.locator(`#${third.slug}`).scrollIntoViewIfNeeded()
+  await expect(page.locator('[data-reel-current]')).toHaveText('03')
+  await expect(page.locator('[data-reel-title]')).toHaveText(third.title)
+  await expect(page.locator(`#${third.slug}`)).toHaveAttribute('data-lit', 'true')
+})
+
+test('the nav marks the section in view', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('#method').scrollIntoViewIfNeeded()
+  await expect(page.locator('nav a[href="#method"]')).toHaveAttribute('aria-current', 'true')
+  await expect(page.locator('nav a[href="#work"]')).not.toHaveAttribute('aria-current', 'true')
+})
+
+test('reduced motion turns the projection effects off', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const running = await page.evaluate(() =>
+    document.getAnimations().filter((a) => a.playState === 'running').length,
+  )
+  expect(running).toBe(0)
+})
+
+test('the reel counter leaves the last project once the credits roll', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  await page.locator('#contact').scrollIntoViewIfNeeded()
+  await expect(page.locator('[data-reel-title]')).toHaveText('End credits')
+})
