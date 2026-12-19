@@ -44,7 +44,7 @@ const reel = (i: number) => String(i + 1).padStart(2, '0')
     <meta property="og:description" content={DESCRIPTION} />
     <meta property="og:url" content={SITE} />
     <meta property="og:image" content={`${SITE}brand/banner_rblvince.png`} />
-    <meta name="theme-color" content="#161a2e" />
+    <meta name="theme-color" content="#1f1814" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -71,7 +71,7 @@ const reel = (i: number) => String(i + 1).padStart(2, '0')
 
     <main id="top">
       <section aria-labelledby="hero-heading" class="mx-auto max-w-6xl px-5 pt-16 pb-12 md:pt-24">
-        <p class="font-pixel flex items-center gap-2 text-xs tracking-widest text-cobalt-light">
+        <p class="font-pixel flex items-center gap-2 text-xs tracking-widest text-ember-light">
           <span class="inline-block size-2.5 rounded-full bg-rec" aria-hidden="true"></span>
           REC · TURIN, ITALY · REMOTE OK
         </p>
@@ -86,9 +86,9 @@ const reel = (i: number) => String(i + 1).padStart(2, '0')
           (December 2026) and looking for my first developer role in 2027. Italian native, English C1.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#work" class="rounded-md bg-cobalt px-5 py-3 font-semibold text-paper transition-colors hover:bg-cobalt-light hover:text-ink">See the work</a>
-          <a href={GITHUB} class="rounded-md border border-slate-light px-5 py-3 font-semibold text-paper transition-colors hover:border-cobalt-light">GitHub</a>
-          <a href={LINKEDIN} class="rounded-md border border-slate-light px-5 py-3 font-semibold text-paper transition-colors hover:border-cobalt-light">LinkedIn</a>
+          <a href="#work" class="rounded-md bg-ember px-5 py-3 font-semibold text-ink transition-colors hover:bg-ember-light">See the work</a>
+          <a href={GITHUB} class="rounded-md border border-slate-light px-5 py-3 font-semibold text-paper transition-colors hover:border-ember-light">GitHub</a>
+          <a href={LINKEDIN} class="rounded-md border border-slate-light px-5 py-3 font-semibold text-paper transition-colors hover:border-ember-light">LinkedIn</a>
         </div>
       </section>
 
@@ -119,21 +119,21 @@ const reel = (i: number) => String(i + 1).padStart(2, '0')
                   width="960"
                   height="192"
                   loading="lazy"
-                  class="pixelated w-full rounded-md border border-slate-light/60 shadow-[6px_6px_0_0_var(--color-cobalt)]"
+                  class="pixelated w-full rounded-md border border-slate-light/60 shadow-[6px_6px_0_0_var(--color-ember)]"
                 />
                 <p class="font-pixel mt-5 inline-flex items-center gap-2 rounded bg-slate px-3 py-1.5 text-xs text-take">
                   <span aria-hidden="true">✓</span> {p.tests}
                 </p>
               </div>
               <div class="md:col-span-7">
-                <p class="font-pixel text-xs tracking-widest text-cobalt-light">REEL {reel(i)}</p>
+                <p class="font-pixel text-xs tracking-widest text-ember-light">REEL {reel(i)}</p>
                 <h3 class="font-display mt-2 text-3xl font-bold sm:text-4xl">{p.title}</h3>
                 <p class="mt-4 text-lg leading-relaxed text-paper/90">{p.logline}</p>
                 <h4 class="mt-6 text-sm font-semibold tracking-wide text-mist uppercase">What it shows</h4>
                 <ul class="mt-3 space-y-2">
                   {p.proves.map((line) => (
                     <li class="flex gap-3 leading-relaxed text-paper/90">
-                      <span class="mt-2.5 inline-block size-1.5 shrink-0 bg-cobalt-light" aria-hidden="true"></span>
+                      <span class="mt-2.5 inline-block size-1.5 shrink-0 bg-ember-light" aria-hidden="true"></span>
                       {line}
                     </li>
                   ))}
@@ -141,7 +141,7 @@ const reel = (i: number) => String(i + 1).padStart(2, '0')
                 <p class="mt-6 text-sm text-mist"><span class="font-semibold text-paper">Cast:</span> {p.cast.join(' · ')}</p>
                 <div class="mt-6 flex flex-wrap gap-3">
                   {p.links.map((l) => (
-                    <a href={l.href} class="group inline-flex items-center gap-2 rounded-md border border-slate-light px-4 py-2.5 font-semibold transition-colors hover:border-cobalt-light hover:bg-slate">
+                    <a href={l.href} class="group inline-flex items-center gap-2 rounded-md border border-slate-light px-4 py-2.5 font-semibold transition-colors hover:border-ember-light hover:bg-slate">
                       {l.label}
                       <span class="sr-only">of {p.title} on GitHub</span>
                       <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
@@ -160,7 +160,7 @@ const reel = (i: number) => String(i + 1).padStart(2, '0')
           <ol class="mt-10 grid gap-10 md:grid-cols-3">
             {method.map((m, i) => (
               <li>
-                <span class="font-pixel text-3xl text-cobalt-light">{reel(i)}</span>
+                <span class="font-pixel text-3xl text-ember-light">{reel(i)}</span>
                 <h3 class="font-display mt-3 text-2xl font-semibold">{m.title}</h3>
                 <p class="mt-3 leading-relaxed text-mist">{m.body}</p>
               </li>
@@ -181,8 +181,8 @@ const reel = (i: number) => String(i + 1).padStart(2, '0')
           Open to junior full-stack and front-end roles, remote or in Turin, from January 2027.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href={LINKEDIN} class="rounded-md bg-cobalt px-5 py-3 font-semibold text-paper transition-colors hover:bg-cobalt-light hover:text-ink">LinkedIn</a>
-          <a href={GITHUB} class="rounded-md border border-slate-light px-5 py-3 font-semibold transition-colors hover:border-cobalt-light">GitHub</a>
+          <a href={LINKEDIN} class="rounded-md bg-ember px-5 py-3 font-semibold text-ink transition-colors hover:bg-ember-light">LinkedIn</a>
+          <a href={GITHUB} class="rounded-md border border-slate-light px-5 py-3 font-semibold transition-colors hover:border-ember-light">GitHub</a>
         </div>
       </section>
     </main>
