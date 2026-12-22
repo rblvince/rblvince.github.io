@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { projects } from '../src/data/projects'
 
-test('home shows the name, the six projects and the contact links', async ({ page }) => {
+test('home shows the name, every project and the contact links', async ({ page }) => {
   await page.goto('/')
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vincent Robles')
@@ -13,7 +13,9 @@ test('home shows the name, the six projects and the contact links', async ({ pag
   await expect(page.locator('#contact a[href="https://github.com/rblvince"]')).toHaveCount(1)
 })
 
-test('every outbound link is https and points to github or linkedin', async ({ page }) => {
+const LIVE_DEMO_HOSTS = ['d27fclo86wvduf.cloudfront.net']
+
+test('every outbound link is https and points to github, linkedin or a project live demo', async ({ page }) => {
   await page.goto('/')
   const hrefs = await page
     .locator('a[href^="http"]')
@@ -23,7 +25,7 @@ test('every outbound link is https and points to github or linkedin', async ({ p
   for (const href of hrefs) {
     const url = new URL(href)
     expect(url.protocol).toBe('https:')
-    expect(['github.com', 'www.linkedin.com']).toContain(url.hostname)
+    expect(['github.com', 'www.linkedin.com', ...LIVE_DEMO_HOSTS]).toContain(url.hostname)
   }
 })
 

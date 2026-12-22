@@ -19,6 +19,24 @@ const GH = 'https://github.com/rblvince'
 
 export const projects: Project[] = [
   {
+    slug: 'martini-shot',
+    title: 'Martini Shot',
+    logline:
+      'Paste a screenplay and get the production paperwork: free AI models propose the props, costumes and vehicles of each scene, a person approves them, then a draggable stripboard and a printable call sheet.',
+    proves: [
+      'A Fountain parser with golden files, and AI output forced into a JSON schema',
+      'A chain of free models with fallback, timeouts and a daily cap, so nothing is paid',
+      'AWS CDK: a container Lambda, S3 + CloudFront, deploys over GitHub OIDC with no stored keys',
+    ],
+    cast: ['React 19', 'Express 5', 'Prisma', 'PostgreSQL', 'AWS CDK', 'Playwright'],
+    tests: '197 tests, axe on desktop and mobile',
+    banner: '/brand/banner_martini-shot.png',
+    links: [
+      { label: 'Live demo', href: 'https://d27fclo86wvduf.cloudfront.net' },
+      { label: 'Code', href: `${GH}/martini-shot` },
+    ],
+  },
+  {
     slug: 'lendloop',
     title: 'LendLoop',
     logline:

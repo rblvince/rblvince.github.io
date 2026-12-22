@@ -2,7 +2,7 @@
 
 # rblvince.github.io
 
-**Logline:** a one-page portfolio. Six public projects, each with what it shows and the tests it ships with.
+**Logline:** a one-page portfolio. Seven public projects, each with what it shows and the tests it ships with.
 
 **Live:** https://rblvince.github.io
 
@@ -22,7 +22,7 @@ npm test         # build + Playwright checks
 
 ## What the tests check
 
-- the name, all six projects and the contact links render;
+- the name, all seven projects and the contact links render;
 - every outbound link is https and points to GitHub or LinkedIn;
 - every image has alt text and loads;
 - no horizontal scroll at 320, 400, 768 and 1440 px;
