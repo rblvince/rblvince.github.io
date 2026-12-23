@@ -82,6 +82,21 @@ export const projects: Project[] = [
     links: [{ label: 'Code', href: `${GH}/cineteca` }],
   },
   {
+    slug: 'moviola',
+    title: 'Moviola',
+    logline:
+      "Cineteca's Python twin: a REST API that searches the same film archive and lets Claude answer questions about it, citing only the scenes it retrieved.",
+    proves: [
+      'Retrieval-augmented answers with structured output and citations checked against the retrieved set',
+      'FastAPI, SQLAlchemy and Alembic over Postgres + pgvector, typed end to end with strict pyright',
+      'A non-root Docker image built in CI, with errors mapped to clear 502 and 503 responses',
+    ],
+    cast: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Claude API', 'Docker'],
+    tests: '41 tests against a real pgvector database',
+    banner: '/brand/banner_moviola.png',
+    links: [{ label: 'Code', href: `${GH}/moviola` }],
+  },
+  {
     slug: 'picco',
     title: 'Picco',
     logline:

@@ -53,6 +53,8 @@ const PROJECTS = [
   ["baracca-ultron", "LA BARACCA DI ULTRON", "Watch an AI agent work, in pixels."],
   ["shot-atlas", "SHOT ATLAS", "Every camera shot, and the feeling it tells."],
   ["lendloop", "LENDLOOP", "Share tools. The server keeps the rules."],
+  ["martini-shot", "MARTINI SHOT", "From screenplay to stripboard to call sheet."],
+  ["moviola", "MOVIOLA", "Ask the film archive. Get cited answers."],
   ["rblvince", "VINCENT", "Full-stack web developer. Director at heart."],
 ]
 
