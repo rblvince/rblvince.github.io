@@ -107,7 +107,7 @@ export const projects: Project[] = [
       'ffmpeg filter graphs tested against a real ffmpeg, 80% coverage threshold',
     ],
     cast: ['React 19', 'Vite', 'Express 5', 'TypeScript', 'ffmpeg', 'Vitest'],
-    tests: '1,156 tests in 100 files',
+    tests: '1,159 tests in 100 files',
     banner: '/brand/banner_picco.png',
     links: [{ label: 'Code', href: `${GH}/picco` }],
   },
